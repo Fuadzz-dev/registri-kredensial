@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="sempit">
+  <h1>Masuk petugas penerbit</h1>
+  <form method="post" class="isian">
+    <label for="username">Nama pengguna</label>
+    <input id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Kata sandi</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button>Masuk</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body %}
+<p><a href="{{ url_for('daftar') }}">Kembali ke daftar</a></p>
+<h1>{{ c.nama }}</h1>
+<div class="dua">
+  <section>
+    <dl class="data">
+      <dt>NIM</dt><dd>{{ c.nim }}</dd>
+      <dt>Program studi</dt><dd>{{ c.program_studi }}</dd>
+      {% if c.nilai_akhir is not none and c.gelar is not none %}
+      <dt>Nilai akhir</dt><dd>{{ c.nilai_akhir }}</dd>
+      <dt>Gelar</dt><dd>{{ c.gelar }}</dd>
+      {% else %}
+      <dt>Nilai / gelar</dt><dd>{{ c.nilai_gelar }}</dd>
+      {% endif %}
+      <dt>Tanggal terbit</dt><dd>{{ c.tanggal_terbit|tgl }}</dd>
+      <dt>Status</dt><dd><span class="tag {{ c.status }}">{{ c.status }}</span></dd>
+      {% if c.status == 'revoked' %}
+      <dt>Dicabut</dt><dd>{{ c.revoked_at }}, alasan: {{ c.revoke_reason }}</dd>
+      {% endif %}
+      <dt>ID</dt><dd><code>{{ c.credential_id }}</code></dd>
+      <dt>Hash</dt><dd><code>{{ c.doc_hash }}</code></dd>
+    </dl>
+    <p><strong>Signature RSA-PSS:</strong> {{ 'sah' if r.sig_ok and r.hash_ok else 'gagal' }}</p>
+    <p><strong>Identitas penerbit:</strong>
+      {{ 'cocok dengan trust anchor yang dikonfigurasi' if r.issuer_trusted else 'belum diverifikasi melalui trust anchor independen' }}
+    </p>
+    {% if c.status == 'aktif' %}
+    <h2>Cabut kredensial</h2>
+    <form method="post" action="{{ url_for('cabut', cid=c.credential_id) }}" class="isian">
+      <label for="alasan">Alasan pencabutan</label>
+      <input id="alasan" name="alasan" maxlength="255" placeholder="Salah penerbitan, pelanggaran akademik, dll." required>
+      <button class="bahaya" onclick="return confirm('Cabut kredensial ini? Tindakan ini langsung terlihat oleh verifikator.')">Cabut kredensial</button>
+    </form>
+    {% endif %}
+  </section>
+  <section>
+    <img class="qr" src="{{ url_for('qr', cid=c.credential_id) }}" alt="QR verifikasi untuk {{ c.nama }}" width="200" height="200">
+    <p><a href="{{ url_for('unduh_pdf', cid=c.credential_id) }}">Unduh kredensial PDF</a></p>
+    <p><a href="{{ url_for('qr', cid=c.credential_id) }}" download="qr-{{ c.nim }}.png">Unduh QR</a> ·
+       <a href="{{ url_for('verifikasi', cid=c.credential_id) }}">Buka halaman verifikasi</a></p>
+    <h2>Riwayat</h2>
+    <ul class="jejak">
+      {% for j in jejak %}<li>{{ j.waktu }} &ndash; {{ j.aksi }} ({{ j.hasil }})</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

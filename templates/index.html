@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="intro">
+  <h1>Apakah transkrip atau sertifikat ini benar diterbitkan kampus?</h1>
+  <p>Pindai QR di dokumen, atau ketik ID kredensial di bawah. Hasilnya langsung keluar, tanpa perlu menelepon bagian akademik.</p>
+  <form method="post" class="cari" id="form-periksa">
+    <label for="id">ID kredensial</label>
+    <div class="baris">
+      <input id="id" name="id" placeholder="contoh: 3f2b8c1e-5a7d-4c19-9e0a-6d1f2b3c4d5e" autocomplete="off" autofocus>
+      <button>Periksa</button>
+      <button type="button" id="mulai-scan" aria-controls="pemindai">Scan QR</button>
+    </div>
+  </form>
+  <div id="pemindai" class="pemindai" hidden>
+    <label for="unggah-qr">Atau unggah gambar QR</label>
+    <input id="unggah-qr" type="file" accept="image/*">
+    <video id="kamera" playsinline muted hidden aria-label="Pratinjau kamera untuk memindai QR"></video>
+    <p id="status-scan" role="status" aria-live="polite"></p>
+    <button type="button" id="hentikan-scan" hidden>Hentikan kamera</button>
+  </div>
+</section>
+<section class="catatan">
+  <h2>Yang diperiksa</h2>
+  <p>Isi dokumen disusun ulang dan di-hash, lalu dicocokkan dengan hash yang tersimpan saat diterbitkan. Tanda tangan digital kampus diuji dengan kunci publiknya. Terakhir, status dokumen dicek: dokumen yang sudah dicabut tetap ditandai dicabut walaupun tanda tangannya masih sah.</p>
+  <p>Halaman hasil hanya menampilkan nama, program studi, status, dan tanggal.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" integrity="sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx" crossorigin="anonymous" defer></script>
+<script src="{{ url_for('static', filename='scanner.js') }}" defer></script>
+{% endblock %}

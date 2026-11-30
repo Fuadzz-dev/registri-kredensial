@@ -1,0 +1,62 @@
+:root{--kertas:#F1F4F7;--putih:#fff;--tinta:#1C2733;--redup:#5D6B7A;--garis:#CBD3DC;--biru:#274B7A;--hijau:#2C7A55;--merah:#B03A32;--kuning:#9A6B12;--abu:#6B7683}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:16px/1.6 "Public Sans",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+main{width:min(1020px,100% - 2rem);margin:0 auto;padding:2.5rem 0 4rem;flex:1}
+h1,h2,.brand{font-family:Bitter,Georgia,serif;line-height:1.25}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 1rem;max-width:22em}
+h2{font-size:1.15rem;margin:2rem 0 .6rem}
+a{color:var(--biru)}
+.bar{background:var(--biru);color:#fff;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem 2rem;padding:.9rem max(1rem,calc((100% - 1020px)/2))}
+.bar a{color:#fff;text-decoration:none}
+.bar nav a{margin-left:1.4rem;font-size:.95rem}
+.bar nav a:hover{text-decoration:underline}
+.brand{font-weight:700;font-size:1.2rem}
+footer{border-top:1px solid var(--garis);padding:1rem;text-align:center;color:var(--redup);font-size:.85rem}
+.intro p,.catatan p{max-width:38rem}
+.catatan{margin-top:3rem;border-left:4px solid var(--garis);padding-left:1.2rem}
+.catatan h2{margin-top:0}
+label{display:block;font-weight:600;font-size:.92rem;margin:.9rem 0 .25rem}
+input{width:100%;font:inherit;padding:.6rem .7rem;border:1px solid #9AA6B3;border-radius:3px;background:var(--putih);color:var(--tinta)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #E3A72F;outline-offset:2px}
+button{font:inherit;font-weight:600;background:var(--biru);color:#fff;border:0;border-radius:3px;padding:.6rem 1.2rem;cursor:pointer}
+button:hover{background:#1d3a61}
+button.bahaya{background:var(--merah)}
+.baris{display:flex;gap:.5rem}
+.baris button{flex:none}
+.cari{margin-top:2rem;max-width:40rem}
+.cari input{padding:.8rem}
+.cari button{padding:.8rem 1.6rem}
+.cari .baris{flex-wrap:wrap}
+.pemindai{margin-top:1rem;max-width:40rem}
+.pemindai video{display:block;width:100%;max-height:24rem;background:#17212b;border-radius:3px}
+.pemindai video[hidden]{display:none}
+.pemindai p{margin:.5rem 0;color:var(--redup)}
+.isian button{margin-top:1.2rem}
+.sempit{max-width:24rem}
+.dua{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem}
+@media(max-width:760px){.dua{grid-template-columns:1fr;gap:1rem}}
+.notice{padding:.7rem 1rem;border-left:4px solid;background:var(--putih);margin:0 0 1.5rem}
+.notice.ok{border-color:var(--hijau)}.notice.err{border-color:var(--merah)}
+table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.95rem}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--tinta);padding:.4rem .5rem}
+td{padding:.55rem .5rem;border-bottom:1px solid var(--garis)}
+.tag{padding:.05rem .5rem;border-radius:3px;font-size:.85rem;color:#fff}
+.tag.aktif{background:var(--hijau)}.tag.revoked{background:var(--merah)}
+.kosong{color:var(--redup);margin-top:1rem}
+.cari-kecil{margin-top:.5rem}
+code{font:.82rem/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.data{display:grid;grid-template-columns:9rem 1fr;gap:.45rem 1rem;margin:1rem 0}
+.data dt{color:var(--redup)}.data dd{margin:0}
+.qr{background:#fff;padding:.5rem;border:1px solid var(--garis);display:block;margin-bottom:.6rem}
+.jejak{padding-left:1.1rem;color:var(--redup);font-size:.9rem}
+.lembar{background:var(--putih);border:1px solid var(--garis);padding:2rem 2.2rem;max-width:34rem;box-shadow:3px 4px 0 var(--garis)}
+.stempel{display:inline-block;font:700 1.7rem/1 Bitter,Georgia,serif;letter-spacing:.04em;padding:.5rem 1rem;border:4px double currentColor;border-radius:6px;transform:rotate(-4deg);margin:.3rem 0 1.2rem;animation:cap .35s ease-out}
+.stempel.hijau{color:var(--hijau)}.stempel.merah{color:var(--merah)}.stempel.kuning{color:var(--kuning)}.stempel.abu{color:var(--abu)}
+@keyframes cap{from{transform:rotate(-4deg) scale(1.5);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.stempel{animation:none}}
+.ringkas{font-size:1.1rem;margin:0 0 1rem}
+.uji{list-style:none;padding:0;margin:1rem 0}
+.uji li{padding-left:1.5rem;position:relative}
+.uji li::before{position:absolute;left:0;font-weight:700}
+.uji .ok::before{content:"\2713";color:var(--hijau)}.uji .no::before{content:"\2717";color:var(--merah)}
+.kecil{font-size:.85rem;color:var(--redup);border-top:1px solid var(--garis);padding-top:.8rem;margin-top:1.2rem}

@@ -1,0 +1,5 @@
+flask
+cryptography
+pycryptodome
+qrcode[pil]
+reportlab

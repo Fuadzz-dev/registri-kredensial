@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Daftar kredensial</h1>
+<div class="dua">
+  <section>
+    <h2>Terbitkan kredensial baru</h2>
+    <form method="post" class="isian">
+      <label for="nama">Nama mahasiswa</label>
+      <input id="nama" name="nama" value="{{ form.nama }}" maxlength="100" required>
+      <label for="nim">NIM</label>
+      <input id="nim" name="nim" value="{{ form.nim }}" maxlength="20" required>
+      <label for="program_studi">Program studi</label>
+      <input id="program_studi" name="program_studi" value="{{ form.program_studi }}" required>
+      <label for="nilai_akhir">Nilai akhir</label>
+      <input id="nilai_akhir" name="nilai_akhir" value="{{ form.nilai_akhir }}" placeholder="IPK 3,62" maxlength="100" required>
+      <label for="gelar">Gelar</label>
+      <input id="gelar" name="gelar" value="{{ form.gelar }}" placeholder="S.Kom." maxlength="100" required>
+      <label for="tanggal_terbit">Tanggal terbit</label>
+      <input id="tanggal_terbit" name="tanggal_terbit" type="date" value="{{ form.tanggal_terbit }}" required>
+      <button>Terbitkan dan buat QR</button>
+    </form>
+  </section>
+  <section>
+    <h2>Sudah diterbitkan</h2>
+    <form method="get" class="baris cari-kecil">
+      <input name="q" value="{{ q }}" placeholder="Cari nama atau NIM" aria-label="Cari nama atau NIM">
+      <button>Cari</button>
+    </form>
+    {% if rows %}
+    <table>
+      <thead><tr><th>Nama</th><th>NIM</th><th>Terbit</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for c in rows %}
+        <tr>
+          <td><a href="{{ url_for('detail', cid=c.credential_id) }}">{{ c.nama }}</a></td>
+          <td>{{ c.nim }}</td><td>{{ c.tanggal_terbit|tgl }}</td>
+          <td><span class="tag {{ c.status }}">{{ c.status }}</span></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="kosong">{{ 'Tidak ada hasil untuk pencarian ini.' if q else 'Belum ada kredensial. Isi formulir di samping untuk menerbitkan yang pertama.' }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

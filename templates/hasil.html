@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% if r.state == 'valid' and not r.issuer_trusted %}
+{% set tampil = ('SIGNATURE VALID', 'kuning', 'Data cocok dan status masih aktif, tetapi identitas penerbit belum terverifikasi dengan trust anchor independen.') %}
+{% else %}
+{% set tampil = {
+ 'valid':   ('VALID', 'hijau', 'Dokumen asli dan masih berlaku.'),
+ 'revoked': ('DICABUT', 'merah', 'Tanda tangan sah, tetapi kampus sudah mencabut dokumen ini. Jangan diterima.'),
+ 'gagal':   ('TANDA TANGAN GAGAL', 'kuning', 'Isi dokumen tidak cocok dengan yang diterbitkan kampus. Anggap dokumen ini tidak asli.'),
+ 'tidak':   ('TIDAK TERDAFTAR', 'abu', 'ID ini tidak ada di registri. Periksa kembali penulisannya atau QR yang dipindai.') }[r.state] %}
+{% endif %}
+{% block title %}{{ tampil[0] }} - Registri Kredensial{% endblock %}
+{% block body %}
+<article class="lembar">
+  <div class="stempel {{ tampil[1] }}">{{ tampil[0] }}</div>
+  <p class="ringkas">{{ tampil[2] }}</p>
+  {% if c %}
+  <dl class="data">
+    <dt>Nama</dt><dd>{{ c.nama }}</dd>
+    <dt>Program studi</dt><dd>{{ c.program_studi }}</dd>
+    <dt>Tanggal terbit</dt><dd>{{ c.tanggal_terbit|tgl }}</dd>
+    {% if c.status == 'revoked' %}
+    <dt>Dicabut pada</dt><dd>{{ c.revoked_at|tgl }}</dd>
+    {% endif %}
+  </dl>
+  <ul class="uji">
+    <li class="{{ 'ok' if r.hash_ok else 'no' }}">{{ 'Hash isi dokumen cocok dengan registri' if r.hash_ok else 'Hash isi dokumen berbeda dari registri' }}</li>
+    <li class="{{ 'ok' if r.sig_ok else 'no' }}">{{ 'Tanda tangan RSA-PSS sah' if r.sig_ok else 'Tanda tangan RSA-PSS tidak sah' }}</li>
+    <li class="{{ 'ok' if c.status == 'aktif' else 'no' }}">Status di registri: {{ c.status }}</li>
+    <li class="{{ 'ok' if r.issuer_trusted else 'no' }}">{{ 'Sidik jari penerbit cocok dengan trust anchor yang dikonfigurasi' if r.issuer_trusted else 'Identitas penerbit belum dikonfirmasi melalui trust anchor independen' }}</li>
+  </ul>
+  <p><a href="{{ url_for('unduh_pdf', cid=c.credential_id) }}">Unduh salinan kredensial (PDF)</a></p>
+  {% else %}
+  <p class="kecil">ID yang dicari: <code>{{ cid }}</code></p>
+  {% endif %}
+  <p class="kecil">Sidik jari kunci publik penerbit (SHA-256):<br><code>{{ fp }}</code><br>Cocokkan dengan sidik jari yang diumumkan resmi oleh kampus.</p>
+  {% if c and not r.issuer_trusted %}
+  <p class="kecil">Perhatian: signature matematis yang sah belum membuktikan identitas kampus. Verifikasi sidik jari melalui kanal resmi yang independen, atau konfigurasi TRUSTED_ISSUER_FINGERPRINT dari sumber tepercaya.</p>
+  {% endif %}
+</article>
+<p><a href="{{ url_for('index') }}">Periksa dokumen lain</a></p>
+{% endblock %}

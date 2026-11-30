@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Registri Kredensial{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="{{ url_for('index') }}">Registri Kredensial</a>
+  <nav>
+    <a href="{{ url_for('index') }}">Periksa dokumen</a>
+    {% if session.uid %}
+      <a href="{{ url_for('daftar') }}">Daftar kredensial</a>
+      <a href="{{ url_for('keluar') }}">Keluar ({{ session.nama }})</a>
+    {% else %}
+      <a href="{{ url_for('masuk') }}">Masuk petugas</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for kat, pesan in get_flashed_messages(with_categories=true) %}
+    <p class="notice {{ kat }}" role="status">{{ pesan }}</p>
+  {% endfor %}
+  {% block body %}{% endblock %}
+</main>
+<footer>Data pada sistem ini fiktif dan hanya untuk keperluan tugas kuliah.</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>
